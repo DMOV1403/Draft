@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أفنتوس كافيه | Aventus Cafe — صحار، عُمان</title>
+<meta name="description" content="أفنتوس كافيه — تجربة قهوة استثنائية في قلب صحار، سلطنة عُمان. تأسس ٢٠١٨">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,200;0,300;0,400;1,100;1,200;1,300&family=El+Messiri:wght@400;500;600;700&family=Almarai:wght@300;400;700&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────── */
+:root {
+  --bg:      #323F34;
+  --bg2:     #3D4D40;
+  --sage:    #6B7F6E;
+  --light:   #8A9E8D;
+  --white:   #FFFFFF;
+  --soft:    #EDF0ED;
+  --rim:     rgba(255,255,255,0.09);
+  --muted:   rgba(255,255,255,0.44);
+  --dim:     rgba(255,255,255,0.68);
+
+  --fj: 'Josefin Sans', sans-serif;   /* Latin — geometric, matches logo */
+  --fe: 'El Messiri', sans-serif;     /* Arabic headings — editorial */
+  --fa: 'Almarai', sans-serif;        /* Arabic body */
+  --fm: 'IBM Plex Mono', monospace;   /* labels */
+
+  --sp:  clamp(72px,10vw,128px);
+  --gx:  clamp(1.25rem,5vw,3rem);
+  --mw:  1160px;
+  --nav: 66px;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ── RESET ──────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--fa);
+  background:var(--bg);
+  color:var(--white);
+  direction:rtl;
+  line-height:1.92;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+
+/* grain */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;
+}
+
+/* progress */
+#prog{
+  position:fixed;top:0;left:0;right:0;height:2px;
+  background:var(--light);z-index:1000;
+  transform-origin:left;transform:scaleX(0);
+  transition:transform .08s linear;
+}
+
+/* ── LAYOUT ─────────────────────────────────── */
+.w{max-width:var(--mw);margin-inline:auto;padding-inline:var(--gx)}
+
+.lbl{
+  font-family:var(--fm);font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem;
+}
+.lbl::before{content:'';width:28px;height:1px;background:var(--muted);flex-shrink:0}
+
+/* ── REVEAL ─────────────────────────────────── */
+.v{opacity:0;transform:translateY(28px);
+   transition:opacity .82s var(--ease),transform .82s var(--ease)}
+.v.on{opacity:1;transform:none}
+.v.d1{transition-delay:.10s}.v.d2{transition-delay:.22s}
+.v.d3{transition-delay:.34s}.v.d4{transition-delay:.48s}
+
+/* ── NAVBAR ─────────────────────────────────── */
+.nav{
+  position:fixed;inset-block-start:0;inset-inline:0;
+  height:var(--nav);display:flex;align-items:center;
+  padding-inline:var(--gx);z-index:800;
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  background:rgba(50,63,52,.78);border-bottom:1px solid var(--rim);
+  transition:transform .42s var(--ease),background .3s;
+}
+.nav.hide{transform:translateY(-100%)}
+.nav.solid{background:rgba(50,63,52,.97)}
+.nav__in{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;max-width:var(--mw);margin-inline:auto;
+}
+.nav__logo{
+  display:flex;align-items:center;gap:.7rem;
+}
+.nav__logo-text{
+  font-family:var(--fj);font-size:.78rem;font-weight:300;
+  letter-spacing:.32em;text-transform:uppercase;
+}
+.nav__ul{display:flex;gap:2rem;list-style:none}
+.nav__ul a{
+  font-family:var(--fa);font-size:.88rem;color:var(--dim);
+  position:relative;transition:color .25s;
+}
+.nav__ul a::after{
+  content:'';position:absolute;bottom:-3px;inset-inline:0;
+  height:1px;background:var(--light);
+  transform:scaleX(0);transition:transform .3s var(--ease);
+}
+.nav__ul a:hover{color:var(--white)}
+.nav__ul a:hover::after{transform:scaleX(1)}
+.burger{display:none;flex-direction:column;gap:5px;padding:6px}
+.burger span{display:block;width:22px;height:1.5px;background:var(--white);
+             transition:transform .35s var(--ease),opacity .25s}
+.burger.x span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0}
+.burger.x span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* drawer */
+.drawer{
+  position:fixed;inset:0;z-index:750;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.8rem;
+  transform:translateX(110%);transition:transform .55s cubic-bezier(.77,0,.175,1);
+}
+[dir=rtl] .drawer{transform:translateX(-110%)}
+.drawer.open{transform:none}
+.drawer a{
+  font-family:var(--fj);font-size:clamp(1.8rem,7vw,3rem);
+  font-weight:200;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--white);transition:color .25s;
+}
+.drawer a:hover{color:var(--light)}
+
+/* ── HERO ───────────────────────────────────── */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:var(--bg);
+}
+
+/* leaf decorations */
+.hero__leaf{
+  position:absolute;pointer-events:none;
+  fill:none;stroke:rgba(255,255,255,.055);stroke-width:.8;
+}
+.hero__leaf--l{top:-5%;right:-4%;width:clamp(200px,32vw,420px)}
+.hero__leaf--r{bottom:-8%;left:-3%;width:clamp(160px,24vw,320px);transform:rotate(165deg)}
+
+/* orbs */
+.orb{
+  position:absolute;border-radius:50%;pointer-events:none;
+  filter:blur(100px);animation:orb 18s ease-in-out infinite alternate;
+}
+.orb1{width:55vw;height:55vw;top:-18%;right:-10%;
+      background:radial-gradient(circle,rgba(107,127,110,.22) 0%,transparent 70%)}
+.orb2{width:40vw;height:40vw;bottom:-12%;left:-8%;
+      background:radial-gradient(circle,rgba(138,158,141,.14) 0%,transparent 70%);
+      animation-delay:-9s}
+@keyframes orb{from{transform:translate(0,0) scale(1)}to{transform:translate(3%,5%) scale(1.1)}}
+
+.hero__body{
+  position:relative;z-index:2;text-align:center;
+  padding:2rem;display:flex;flex-direction:column;align-items:center;
+}
+.hero__body>*{animation:hIn .95s var(--ease) both}
+.hero__body>*:nth-child(1){animation-delay:.05s}
+.hero__body>*:nth-child(2){animation-delay:.20s}
+.hero__body>*:nth-child(3){animation-delay:.34s}
+.hero__body>*:nth-child(4){animation-delay:.50s}
+.hero__body>*:nth-child(5){animation-delay:.66s}
+@keyframes hIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+.logo-ph{
+  width:clamp(100px,14vw,130px);height:clamp(100px,14vw,130px);
+  border:1px solid rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:2.2rem;
+}
+.logo-ph span{
+  font-family:var(--fm);font-size:.5rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);text-align:center;
+  line-height:1.8;
+}
+
+.hero__est{
+  font-family:var(--fm);font-size:.58rem;letter-spacing:.28em;
+  color:var(--muted);border:1px solid rgba(255,255,255,.12);
+  padding:.38em 1.2em;margin-bottom:2rem;
+}
+
+.hero__name{
+  display:flex;flex-direction:column;align-items:center;
+  gap:.1em;margin-bottom:.8rem;
+}
+.hero__aventus{
+  font-family:var(--fj);font-size:clamp(3rem,13vw,9.5rem);
+  font-weight:100;letter-spacing:.26em;text-transform:uppercase;
+  line-height:1;color:var(--white);
+}
+.hero__cafe{
+  font-family:var(--fj);font-size:clamp(.9rem,3.2vw,2.2rem);
+  font-weight:200;letter-spacing:.6em;text-transform:uppercase;
+  color:var(--dim);
+}
+
+.hero__ar{
+  font-family:var(--fe);font-size:clamp(1.1rem,2.8vw,1.6rem);
+  font-weight:400;color:rgba(255,255,255,.5);
+  margin-bottom:2rem;letter-spacing:.02em;
+}
+
+.hero__tag{
+  font-family:var(--fa);font-size:clamp(.88rem,1.8vw,1.05rem);
+  font-weight:300;color:var(--muted);max-width:400px;line-height:2;
+}
+
+.hero__caret{
+  position:absolute;bottom:2.4rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.45rem;
+}
+.hero__caret-line{
+  width:1px;height:52px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.3),transparent);
+  animation:cp 2.4s ease-in-out infinite;
+}
+.hero__caret span{
+  font-family:var(--fm);font-size:.54rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);
+}
+@keyframes cp{0%,100%{opacity:.3}50%{opacity:.88}}
+
+/* ── TICKER ─────────────────────────────────── */
+.ticker{
+  overflow:hidden;border-block:1px solid var(--rim);
+  padding-block:.8rem;background:var(--bg);direction:ltr;
+}
+.ticker__t{
+  display:flex;width:max-content;
+  animation:tick 30s linear infinite;
+}
+.ticker__t span{
+  font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);
+  white-space:nowrap;padding-inline:1.6rem;
+}
+.ticker__t span:nth-child(even){color:rgba(255,255,255,.16)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── ABOUT ──────────────────────────────────── */
+.about{position:relative;padding-block:var(--sp);background:var(--bg2)}
+
+.about__grid{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+  gap:clamp(2rem,6vw,5rem);align-items:start;
+}
+.about__text{
+  border-inline-start:2px solid var(--sage);
+  padding-inline-start:2.4rem;
+}
+.about__text h2{
+  font-family:var(--fe);
+  font-size:clamp(1.85rem,4.5vw,3rem);
+  font-weight:600;line-height:1.35;
+  color:var(--soft);margin-bottom:1.5rem;
+}
+.about__text p{
+  font-family:var(--fa);
+  font-size:clamp(.92rem,1.4vw,1rem);
+  color:rgba(255,255,255,.68);line-height:2.1;
+  margin-bottom:1rem;
+}
+.about__pull{
+  font-family:var(--fe);
+  font-size:clamp(1.1rem,2.4vw,1.5rem);
+  font-weight:500;color:var(--light);
+  line-height:1.6;margin-block:2rem;
+  padding-inline-start:1.4rem;
+  border-inline-start:1px solid rgba(255,255,255,.14);
+}
+.about__stats{
+  display:flex;gap:clamp(1.2rem,3vw,2.6rem);flex-wrap:wrap;
+  margin-top:2.4rem;padding-top:2.4rem;border-top:1px solid var(--rim);
+}
+.about__stat strong{
+  display:block;font-family:var(--fj);
+  font-size:clamp(1.8rem,3.5vw,2.6rem);
+  font-weight:200;letter-spacing:.04em;line-height:1;
+}
+.about__stat span{
+  font-family:var(--fm);font-size:.56rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.about__visual{display:flex;align-items:center;justify-content:center;opacity:.09}
+.about__visual svg{width:min(100%,200px)}
+
+/* ── MENU ───────────────────────────────────── */
+.menu{position:relative;padding-block:var(--sp);background:var(--sage)}
+.menu__hd{margin-bottom:clamp(2.4rem,5vw,4rem)}
+.menu__hd h2{
+  font-family:var(--fe);
+  font-size:clamp(2rem,5.5vw,3.8rem);
+  font-weight:700;color:var(--white);margin-top:.6rem;
+}
+
+.mlist{display:flex;flex-direction:column;gap:2px}
+.mrow{
+  display:grid;grid-template-columns:210px 1fr;
+  background:rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.08);
+  overflow:hidden;transition:background .4s;
+}
+.mrow:hover{background:rgba(0,0,0,.22)}
+.mrow:nth-child(even){direction:ltr}
+.mrow__img{
+  width:210px;aspect-ratio:2/3;object-fit:cover;
+  filter:brightness(.75) saturate(.85);
+  transition:filter .45s;
+}
+.mrow:hover .mrow__img{filter:brightness(.95) saturate(1)}
+.mrow__body{
+  padding:clamp(1.2rem,2.5vw,2rem);
+  display:flex;flex-direction:column;justify-content:center;
+  direction:rtl;
+}
+.mrow__cat{
+  font-family:var(--fm);font-size:.56rem;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.55rem;
+}
+.mrow__ar{
+  font-family:var(--fe);font-size:clamp(1.2rem,2.5vw,1.65rem);
+  font-weight:600;line-height:1.3;margin-bottom:.25rem;
+}
+.mrow__en{
+  font-family:var(--fj);font-size:.78rem;font-weight:200;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.38);margin-bottom:.9rem;
+}
+.mrow__desc{
+  font-family:var(--fa);font-size:.84rem;
+  color:rgba(255,255,255,.55);line-height:1.85;margin-bottom:1.1rem;
+}
+.mrow__foot{
+  display:flex;align-items:center;gap:1rem;
+  border-top:1px solid rgba(255,255,255,.1);padding-top:1rem;
+}
+.mrow__price{
+  font-family:var(--fm);font-size:.9rem;letter-spacing:.04em;
+}
+.mrow__badge{
+  font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;
+  text-transform:uppercase;color:rgba(255,255,255,.4);
+  border:1px solid rgba(255,255,255,.14);padding:.25em .7em;
+}
+
+/* ── GALLERY ────────────────────────────────── */
+.gallery{position:relative;padding-block:var(--sp);background:var(--bg)}
+.gallery__hd{margin-bottom:clamp(2rem,4vw,3.2rem)}
+.gallery__hd h2{
+  font-family:var(--fe);font-size:clamp(2rem,5vw,3.4rem);
+  font-weight:600;color:var(--white);margin-top:.5rem;
+}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.bento__i{overflow:hidden}
+.bento__i img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:brightness(.72) saturate(.7);
+  transition:filter .5s,transform .55s var(--ease);
+}
+.bento__i:hover img{filter:brightness(.95) saturate(1);transform:scale(1.05)}
+.bento__i:nth-child(1){grid-column:span 4;aspect-ratio:16/9}
+.bento__i:nth-child(2){grid-column:span 2;aspect-ratio:9/10}
+.bento__i:nth-child(3){grid-column:span 2;aspect-ratio:1}
+.bento__i:nth-child(4){grid-column:span 2;aspect-ratio:1}
+.bento__i:nth-child(5){grid-column:span 2;aspect-ratio:1}
+.bento__i:nth-child(6){grid-column:span 6;aspect-ratio:21/5}
+
+/* ── VISIT ──────────────────────────────────── */
+.visit{position:relative;padding-block:var(--sp);background:var(--bg2)}
+.visit__grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(2rem,6vw,5rem);align-items:start;
+}
+.visit__info h2{
+  font-family:var(--fe);font-size:clamp(1.9rem,4.5vw,3rem);
+  font-weight:600;margin-block:.4rem 2.4rem;line-height:1.28;
+}
+.iblk{margin-bottom:1.9rem}
+.iblk__lbl{
+  font-family:var(--fm);font-size:.57rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;
+}
+.iblk__val{
+  font-family:var(--fa);font-size:.96rem;color:var(--dim);line-height:1.9;
+}
+.hrs{width:100%;border-collapse:collapse}
+.hrs tr{border-bottom:1px solid var(--rim)}
+.hrs td{
+  font-family:var(--fa);padding:.62rem 0;
+  font-size:.92rem;color:rgba(255,255,255,.75);
+}
+.hrs td:last-child{
+  font-family:var(--fm);font-size:.74rem;color:var(--muted);
+  text-align:left;padding-inline-start:1rem;
+}
+.wa{
+  display:inline-flex;align-items:center;gap:.75rem;
+  margin-top:1.8rem;padding:.88rem 2rem;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  color:var(--white);font-family:var(--fa);font-size:.95rem;
+  transition:background .35s,border-color .35s;
+}
+.wa:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}
+.wa svg{flex-shrink:0}
+
+.map-box{
+  border:1px solid var(--rim);overflow:hidden;
+  aspect-ratio:1;min-height:300px;
+}
+.map-box iframe{
+  width:100%;height:100%;border:none;
+  filter:grayscale(100%) brightness(.65) contrast(1.1);
+}
+
+/* sec numbers */
+.sec-n{
+  position:absolute;top:var(--sp);inset-inline-end:var(--gx);
+  font-family:var(--fj);font-size:clamp(5rem,12vw,10rem);
+  font-weight:100;letter-spacing:.06em;
+  color:rgba(255,255,255,.04);pointer-events:none;user-select:none;line-height:1;
+}
+
+/* ── FOOTER ─────────────────────────────────── */
+.footer{padding-block:clamp(3rem,6vw,5rem);background:var(--bg);border-top:1px solid var(--rim)}
+.footer__in{display:flex;flex-direction:column;align-items:center;gap:2rem}
+.footer__brand{display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.footer__name{
+  font-family:var(--fj);font-size:.75rem;font-weight:300;
+  letter-spacing:.35em;text-transform:uppercase;color:var(--dim);
+}
+.footer__soc{display:flex;gap:1rem}
+.footer__soc a{
+  display:flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border:1px solid var(--rim);
+  color:rgba(255,255,255,.48);transition:border-color .3s,color .3s,background .3s;
+}
+.footer__soc a:hover{border-color:var(--light);color:var(--white);background:rgba(255,255,255,.06)}
+.footer__copy{
+  font-family:var(--fm);font-size:.56rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--muted);text-align:center;
+}
+
+/* ── RESPONSIVE ─────────────────────────────── */
+@media(max-width:900px){
+  .about__grid{grid-template-columns:1fr}
+  .about__visual{display:none}
+  .visit__grid{grid-template-columns:1fr}
+  .mrow{grid-template-columns:160px 1fr}
+  .mrow__img{width:160px}
+  .bento__i:nth-child(1){grid-column:span 6}
+  .bento__i:nth-child(2){grid-column:span 6;aspect-ratio:16/7}
+  .bento__i:nth-child(3),.bento__i:nth-child(4),.bento__i:nth-child(5){grid-column:span 2}
+  .bento__i:nth-child(6){grid-column:span 6;aspect-ratio:16/5}
+}
+@media(max-width:640px){
+  .nav__ul{display:none}
+  .burger{display:flex}
+  .mrow{grid-template-columns:1fr}
+  .mrow__img{width:100%;aspect-ratio:16/8}
+  .mrow:nth-child(even){direction:rtl}
+  .bento__i:nth-child(6){display:none}
+  .hrs td:last-child{text-align:right;padding-inline-start:0}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- drawer -->
+<nav class="drawer" id="drawer" aria-hidden="true">
+  <a href="#about"   onclick="cd()">من نحن</a>
+  <a href="#menu"    onclick="cd()">القائمة</a>
+  <a href="#gallery" onclick="cd()">الصور</a>
+  <a href="#visit"   onclick="cd()">زيارتنا</a>
+</nav>
+
+<!-- nav -->
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a href="#" class="nav__logo">
+      <span class="nav__logo-text">Aventus Cafe</span>
+    </a>
+    <ul class="nav__ul">
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#menu">القائمة</a></li>
+      <li><a href="#gallery">الصور</a></li>
+      <li><a href="#visit">زيارتنا</a></li>
+    </ul>
+    <button class="burger" id="bg" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="top">
+  <svg class="hero__leaf hero__leaf--l" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+    <path d="M150,400 Q40,320 60,180 Q80,40 150,10"/>
+    <path d="M150,400 Q260,320 240,180 Q220,40 150,10"/>
+    <path d="M60,190 Q20,155 40,115 Q60,75 100,92"/>
+    <path d="M240,190 Q280,155 260,115 Q240,75 200,92"/>
+    <path d="M90,290 Q44,262 60,222"/><path d="M210,290 Q256,262 240,222"/>
+    <path d="M120,120 Q92,94 100,62"/><path d="M180,120 Q208,94 200,62"/>
+    <circle cx="150" cy="10" r="3"/><circle cx="40" cy="115" r="2.5"/>
+    <circle cx="260" cy="115" r="2.5"/>
+  </svg>
+  <svg class="hero__leaf hero__leaf--r" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+    <path d="M150,400 Q40,320 60,180 Q80,40 150,10"/>
+    <path d="M150,400 Q260,320 240,180 Q220,40 150,10"/>
+    <path d="M60,190 Q20,155 40,115 Q60,75 100,92"/>
+    <path d="M240,190 Q280,155 260,115 Q240,75 200,92"/>
+    <circle cx="150" cy="10" r="3"/>
+  </svg>
+
+  <div class="orb orb1" aria-hidden="true"></div>
+  <div class="orb orb2" aria-hidden="true"></div>
+
+  <div class="hero__body">
+    <div class="logo-ph"><span>Aventus<br>Logo</span></div>
+
+    <div class="hero__est">EST. 2018 &mdash; SOHAR, OMAN</div>
+
+    <div class="hero__name">
+      <span class="hero__aventus">AVENTUS</span>
+      <span class="hero__cafe">CAFE</span>
+    </div>
+
+    <p class="hero__ar">أفنتوس كافيه</p>
+    <p class="hero__tag">حيث يلتقي الهدوء بالتميّز &mdash; تجربة قهوة استثنائية في قلب صحار</p>
+  </div>
+
+  <div class="hero__caret" aria-hidden="true">
+    <div class="hero__caret-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__t">
+    <span>SPECIALTY COFFEE</span><span>·</span>
+    <span>SOHAR, OMAN</span><span>·</span>
+    <span>EST. 2018</span><span>·</span>
+    <span>SINGLE ORIGIN</span><span>·</span>
+    <span>أفنتوس كافيه</span><span>·</span>
+    <span>BOTANICAL &amp; CALM</span><span>·</span>
+    <span>SPECIALTY COFFEE</span><span>·</span>
+    <span>SOHAR, OMAN</span><span>·</span>
+    <span>EST. 2018</span><span>·</span>
+    <span>SINGLE ORIGIN</span><span>·</span>
+    <span>أفنتوس كافيه</span><span>·</span>
+    <span>BOTANICAL &amp; CALM</span><span>·</span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <span class="sec-n" aria-hidden="true">01</span>
+  <div class="w">
+    <div class="about__grid">
+      <div class="about__text">
+        <p class="lbl v">قصتنا</p>
+        <h2 class="v d1">مكانٌ صُنع بعنايةٍ<br>لأناسٍ يقدّرون الجمال</h2>
+        <p class="v d2">في عام ٢٠١٨، وُلدت فكرة أفنتوس كافيه من رغبةٍ حقيقية في تقديم تجربة قهوة مختلفة — مساحة هادئة تجمع بين جمال التصميم وجودة الحبوب المختارة بعناية، في قلب مدينة صحار.</p>
+        <blockquote class="about__pull v d2">"القهوة الجيدة لا تحتاج إلى ضجيج — تتحدث عن نفسها بهدوء."</blockquote>
+        <p class="v d3">من حبوب الإسبريسو المختارة إلى الباريستا المدرّب على أعلى مستوى — كل شيء هنا يعكس التزامنا بالتميّز. أفنتوس ليس مجرد كافيه، إنه تجربة.</p>
+        <div class="about__stats v d4">
+          <div class="about__stat"><strong>2018</strong><span>تأسست</span></div>
+          <div class="about__stat"><strong>100%</strong><span>حبوب مختارة</span></div>
+          <div class="about__stat"><strong>صحار</strong><span>سلطنة عُمان</span></div>
+        </div>
+      </div>
+      <div class="about__visual v" aria-hidden="true">
+        <div class="logo-ph" style="width:160px;height:160px;opacity:.18">
+          <span>Aventus<br>Logo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="height:1px;background:var(--rim)"></div>
+
+<!-- ══ MENU ══ -->
+<section class="menu" id="menu">
+  <span class="sec-n" aria-hidden="true">02</span>
+  <div class="w">
+    <div class="menu__hd">
+      <p class="lbl v">اختياراتنا</p>
+      <h2 class="v d1">قائمة بُنيت على الذوق</h2>
+    </div>
+    <div class="mlist">
+
+      <article class="mrow v">
+        <img class="mrow__img" src="https://placehold.co/210x315/323F34/FFFFFF?text=Aventus" alt="لاتيه أفنتوس" loading="lazy" width="210" height="315">
+        <div class="mrow__body">
+          <p class="mrow__cat">القهوة الساخنة</p>
+          <h3 class="mrow__ar">لاتيه أفنتوس</h3>
+          <p class="mrow__en">Signature Latte</p>
+          <p class="mrow__desc">إسبريسو مزدوج مع حليب مبخّر بدرجة الكمال، ونكهة مميّزة من توليفتنا السرية الخاصة</p>
+          <div class="mrow__foot">
+            <span class="mrow__price">1.800 OMR</span>
+            <span class="mrow__badge">Signature</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="mrow v d1">
+        <img class="mrow__img" src="https://placehold.co/210x315/3D4D40/FFFFFF?text=Aventus" alt="فلات وايت" loading="lazy" width="210" height="315">
+        <div class="mrow__body">
+          <p class="mrow__cat">القهوة الساخنة</p>
+          <h3 class="mrow__ar">فلات وايت</h3>
+          <p class="mrow__en">Flat White</p>
+          <p class="mrow__desc">تركيز الإسبريسو مع ملمس الحليب الناعم، لمحبّي القهوة الأصيلة القوية والمتوازنة</p>
+          <div class="mrow__foot">
+            <span class="mrow__price">1.500 OMR</span>
+            <span class="mrow__badge">Classic</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="mrow v d2">
+        <img class="mrow__img" src="https://placehold.co/210x315/323F34/FFFFFF?text=Aventus" alt="كولد برو" loading="lazy" width="210" height="315">
+        <div class="mrow__body">
+          <p class="mrow__cat">مشروبات باردة</p>
+          <h3 class="mrow__ar">كولد برو الصحاري</h3>
+          <p class="mrow__en">Desert Cold Brew</p>
+          <p class="mrow__desc">قهوة مستخلصة على البارد لـ٢٤ ساعة، مع نكهة التمر العُماني الأصيل</p>
+          <div class="mrow__foot">
+            <span class="mrow__price">2.000 OMR</span>
+            <span class="mrow__badge">Seasonal</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="mrow v d3">
+        <img class="mrow__img" src="https://placehold.co/210x315/3D4D40/FFFFFF?text=Aventus" alt="كيك الموز" loading="lazy" width="210" height="315">
+        <div class="mrow__body">
+          <p class="mrow__cat">المعجنات</p>
+          <h3 class="mrow__ar">كيك الموز والجوز</h3>
+          <p class="mrow__en">Banana Walnut Cake</p>
+          <p class="mrow__desc">محضَّر يومياً بالموز الطازج والجوز المحمّص وعجينة الزبدة الخفيفة</p>
+          <div class="mrow__foot">
+            <span class="mrow__price">1.200 OMR</span>
+            <span class="mrow__badge">Homemade</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div style="height:1px;background:var(--rim)"></div>
+
+<!-- ══ GALLERY ══ -->
+<section class="gallery" id="gallery">
+  <span class="sec-n" aria-hidden="true">03</span>
+  <div class="w">
+    <div class="gallery__hd">
+      <p class="lbl v">معرض الصور</p>
+      <h2 class="v d1">لحظات من أفنتوس</h2>
+    </div>
+    <div class="bento">
+      <div class="bento__i v"><img src="https://placehold.co/900x506/6B7F6E/FFFFFF?text=Aventus" alt="" loading="lazy"></div>
+      <div class="bento__i v d1"><img src="https://placehold.co/450x500/3D4D40/FFFFFF?text=Aventus" alt="" loading="lazy"></div>
+      <div class="bento__i v d1"><img src="https://placehold.co/400x400/323F34/FFFFFF?text=Aventus" alt="" loading="lazy"></div>
+      <div class="bento__i v d2"><img src="https://placehold.co/400x400/506654/FFFFFF?text=Aventus" alt="" loading="lazy"></div>
+      <div class="bento__i v d3"><img src="https://placehold.co/400x400/6B7F6E/FFFFFF?text=Aventus" alt="" loading="lazy"></div>
+      <div class="bento__i v d4"><img src="https://placehold.co/1400x334/3D4D40/FFFFFF?text=Aventus+Cafe" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<div style="height:1px;background:var(--rim)"></div>
+
+<!-- ══ VISIT ══ -->
+<section class="visit" id="visit">
+  <span class="sec-n" aria-hidden="true">04</span>
+  <div class="w">
+    <div class="visit__grid">
+      <div>
+        <p class="lbl v">زيارتنا</p>
+        <h2 class="v d1">نرحّب بك<br>كل يوم</h2>
+        <div class="iblk v d2">
+          <p class="iblk__lbl">العنوان</p>
+          <p class="iblk__val">صحار، سلطنة عُمان<br>الطابق الأول، مجمع النخيل</p>
+        </div>
+        <div class="iblk v d2">
+          <p class="iblk__lbl">ساعات العمل</p>
+          <table class="hrs">
+            <tr><td>السبت — الخميس</td><td>07:00 — 23:00</td></tr>
+            <tr><td>الجمعة</td><td>14:00 — 00:00</td></tr>
+          </table>
+        </div>
+        <a href="https://wa.me/96812345678" class="wa v d3" target="_blank" rel="noopener noreferrer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          تواصل عبر واتساب
+        </a>
+      </div>
+      <div class="map-box v d2">
+        <iframe title="موقع أفنتوس كافيه" src="https://maps.google.com/maps?q=sohar+oman&output=embed&hl=ar" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="w">
+    <div class="footer__in">
+      <div class="footer__brand">
+        <div class="logo-ph" style="width:64px;height:64px;opacity:.45">
+          <span>Aventus<br>Logo</span>
+        </div>
+        <span class="footer__name">AVENTUS CAFE</span>
+      </div>
+      <div class="footer__soc">
+        <a href="#" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" aria-label="TikTok" target="_blank" rel="noopener">
+          <svg width="16" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.52V6.76a4.85 4.85 0 01-1.02-.07z"/></svg>
+        </a>
+        <a href="https://wa.me/96812345678" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+      </div>
+      <p class="footer__copy">© 2018 &ndash; 2025 Aventus Cafe &middot; Sohar, Oman &middot; All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const prog=document.getElementById('prog');
+  const nav=document.getElementById('nav');
+  const bg=document.getElementById('bg');
+  const dr=document.getElementById('drawer');
+  let lastY=0,tick=false;
+
+  window.addEventListener('scroll',function(){
+    if(tick)return;
+    requestAnimationFrame(function(){
+      const y=window.scrollY;
+      const h=document.documentElement;
+      prog.style.transform='scaleX('+(h.scrollHeight-h.clientHeight?y/(h.scrollHeight-h.clientHeight):0)+')';
+      nav.classList.toggle('hide',y>lastY&&y>90);
+      nav.classList.toggle('solid',y>40);
+      lastY=y;tick=false;
+    });
+    tick=true;
+  },{passive:true});
+
+  function cd(){
+    bg.classList.remove('x');
+    dr.classList.remove('open');
+    dr.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  window.cd=cd;
+
+  bg.addEventListener('click',function(){
+    const open=dr.classList.contains('open');
+    if(open){cd();}else{
+      bg.classList.add('x');
+      dr.classList.add('open');
+      dr.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+    }
+  });
+
+  const obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}
+    });
+  },{threshold:.11,rootMargin:'0px 0px -36px 0px'});
+  document.querySelectorAll('.v').forEach(function(el){obs.observe(el);});
+}());
+</script>
+</body>
+</html>
